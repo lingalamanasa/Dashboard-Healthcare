@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly HealthCare — Welcome</title>
+    <meta name="description" content="Welcome to Stackly HealthCare. Advanced medical solutions powered by technology, experienced doctors, and patient-centered care.">
+
+    <link rel="stylesheet" href="splash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= ANIMATED BACKGROUND ================= -->
+
+<div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+<!-- Floating medical icons -->
+<div class="floating-icons">
+    <div class="float-icon"><i class="fa-solid fa-heartbeat"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-stethoscope"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-pills"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-syringe"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-dna"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-hospital"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-lungs"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-microscope"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-user-doctor"></i></div>
+    <div class="float-icon"><i class="fa-solid fa-vial"></i></div>
+</div>
+
+<!-- Particle grid -->
+<div class="particle-grid">
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+    <div class="grid-dot"></div>
+</div>
+
+<!-- ================= SPLASH CONTENT ================= -->
+
+<div class="splash-container" id="splashContainer">
+
+    <!-- Animated rings behind the logo -->
+    <div class="ring-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+    </div>
+
+    <!-- Main Logo Button -->
+    <a href="login.html" class="logo-button" id="logoButton" aria-label="Enter Stackly HealthCare">
+        <div class="logo-glow"></div>
+        <div class="logo-circle">
+            <div class="pulse-ring"></div>
+            <i class="fa-solid fa-heartbeat"></i>
+        </div>
+    </a>
+
+    <!-- Brand Text -->
+    <div class="brand-text">
+        <h1 class="brand-name">
+            <span class="letter" style="--delay: 0">S</span>
+            <span class="letter" style="--delay: 1">t</span>
+            <span class="letter" style="--delay: 2">a</span>
+            <span class="letter" style="--delay: 3">c</span>
+            <span class="letter" style="--delay: 4">k</span>
+            <span class="letter" style="--delay: 5">l</span>
+            <span class="letter" style="--delay: 6">y</span>
+        </h1>
+        <div class="brand-subtitle">
+            <span class="sub-word">HealthCare</span>
+            <span class="plus-sign">+</span>
+        </div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="tagline">Advanced Medical Solutions</p>
+
+    <!-- Call to action hint -->
+    <div class="cta-hint">
+        <div class="cta-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+        <span>Click the logo to enter</span>
+    </div>
+
+    <!-- Features strip -->
+    <div class="features-strip">
+        <div class="feature-chip">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>HIPAA Secure</span>
+        </div>
+        <div class="feature-chip">
+            <i class="fa-solid fa-clock"></i>
+            <span>24/7 Access</span>
+        </div>
+        <div class="feature-chip">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>10K+ Doctors</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= PAGE TRANSITION OVERLAY ================= -->
+
+<div class="page-transition" id="pageTransition">
+    <div class="transition-circle"></div>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+(function () {
+    'use strict';
+
+    var logoButton = document.getElementById('logoButton');
+    var pageTransition = document.getElementById('pageTransition');
+    var splashContainer = document.getElementById('splashContainer');
+
+    logoButton.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // Add exit animation classes
+        splashContainer.classList.add('exit');
+        pageTransition.classList.add('active');
+
+        // Navigate after transition
+        setTimeout(function () {
+            window.location.href = 'login.html';
+        }, 900);
+    });
+
+    // Add loaded class for entrance animations
+    window.addEventListener('load', function () {
+        document.body.classList.add('loaded');
+    });
+
+    // Subtle mouse parallax on the logo
+    document.addEventListener('mousemove', function (e) {
+        var x = (e.clientX / window.innerWidth - 0.5) * 20;
+        var y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+        var rings = document.querySelector('.ring-container');
+        if (rings) {
+            rings.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+        }
+    });
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ================= DESIGN TOKENS ================= */
+:root {
+    --primary: #06b6d4;
+    --primary-dark: #0891b2;
+    --secondary: #3b82f6;
+    --accent: #8b5cf6;
+    --dark: #0f172a;
+    --dark-deep: #070d1a;
+    --white: #ffffff;
+    --gradient-primary: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+    --gradient-bg: radial-gradient(ellipse at 30% 20%, #1e1b4b 0%, #0f172a 50%, #070d1a 100%);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.06);
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--gradient-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ================= ANIMATED BACKGROUND ORBS ================= */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-animation .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: orbDrift linear infinite;
+}
+
+.bg-animation .orb:nth-child(1) {
+    width: 500px; height: 500px;
+    background: rgba(6, 182, 212, 0.08);
+    top: -150px; left: -100px;
+    animation-duration: 30s;
+}
+
+.bg-animation .orb:nth-child(2) {
+    width: 400px; height: 400px;
+    background: rgba(139, 92, 246, 0.07);
+    top: 60%; right: -100px;
+    animation-duration: 35s;
+    animation-delay: 5s;
+}
+
+.bg-animation .orb:nth-child(3) {
+    width: 350px; height: 350px;
+    background: rgba(59, 130, 246, 0.06);
+    bottom: -100px; left: 40%;
+    animation-duration: 28s;
+    animation-delay: 10s;
+}
+
+.bg-animation .orb:nth-child(4) {
+    width: 250px; height: 250px;
+    background: rgba(6, 182, 212, 0.05);
+    top: 30%; left: 70%;
+    animation-duration: 22s;
+    animation-delay: 3s;
+}
+
+.bg-animation .orb:nth-child(5) {
+    width: 300px; height: 300px;
+    background: rgba(139, 92, 246, 0.04);
+    top: 20%; left: 20%;
+    animation-duration: 40s;
+    animation-delay: 8s;
+}
+
+@keyframes orbDrift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    20% { transform: translate(60px, -40px) scale(1.1); }
+    40% { transform: translate(-30px, 60px) scale(0.95); }
+    60% { transform: translate(50px, 30px) scale(1.05); }
+    80% { transform: translate(-20px, -50px) scale(0.98); }
+}
+
+/* ================= FLOATING MEDICAL ICONS ================= */
+.floating-icons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.float-icon {
+    position: absolute;
+    color: rgba(6, 182, 212, 0.06);
+    font-size: 1.6rem;
+    animation: iconFloat linear infinite;
+}
+
+.float-icon:nth-child(1) { left: 5%; animation-duration: 20s; animation-delay: 0s; font-size: 1.4rem; }
+.float-icon:nth-child(2) { left: 12%; animation-duration: 28s; animation-delay: 2s; font-size: 1.8rem; color: rgba(139, 92, 246, 0.05); }
+.float-icon:nth-child(3) { left: 25%; animation-duration: 24s; animation-delay: 4s; font-size: 1.2rem; }
+.float-icon:nth-child(4) { left: 35%; animation-duration: 32s; animation-delay: 1s; font-size: 2rem; color: rgba(59, 130, 246, 0.05); }
+.float-icon:nth-child(5) { left: 48%; animation-duration: 22s; animation-delay: 6s; font-size: 1.5rem; }
+.float-icon:nth-child(6) { left: 58%; animation-duration: 26s; animation-delay: 3s; font-size: 1.3rem; color: rgba(139, 92, 246, 0.06); }
+.float-icon:nth-child(7) { left: 68%; animation-duration: 30s; animation-delay: 5s; font-size: 1.7rem; }
+.float-icon:nth-child(8) { left: 78%; animation-duration: 25s; animation-delay: 7s; font-size: 1.1rem; color: rgba(59, 130, 246, 0.06); }
+.float-icon:nth-child(9) { left: 86%; animation-duration: 27s; animation-delay: 2.5s; font-size: 1.4rem; }
+.float-icon:nth-child(10) { left: 93%; animation-duration: 23s; animation-delay: 8s; font-size: 1.6rem; color: rgba(139, 92, 246, 0.05); }
+
+@keyframes iconFloat {
+    0% {
+        bottom: -60px;
+        opacity: 0;
+        transform: rotate(0deg) scale(0.8);
+    }
+    5% { opacity: 1; }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    95% { opacity: 1; }
+    100% {
+        bottom: 110vh;
+        opacity: 0;
+        transform: rotate(360deg) scale(0.9);
+    }
+}
+
+/* ================= PARTICLE GRID ================= */
+.particle-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.grid-dot {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(6, 182, 212, 0.3);
+    border-radius: 50%;
+    animation: gridPulse 4s ease-in-out infinite;
+}
+
+.grid-dot:nth-child(1) { top: 10%; left: 8%; animation-delay: 0s; }
+.grid-dot:nth-child(2) { top: 15%; left: 92%; animation-delay: 0.5s; }
+.grid-dot:nth-child(3) { top: 30%; left: 5%; animation-delay: 1s; }
+.grid-dot:nth-child(4) { top: 25%; left: 88%; animation-delay: 1.5s; }
+.grid-dot:nth-child(5) { top: 55%; left: 3%; animation-delay: 2s; }
+.grid-dot:nth-child(6) { top: 60%; left: 95%; animation-delay: 2.5s; }
+.grid-dot:nth-child(7) { top: 75%; left: 10%; animation-delay: 3s; }
+.grid-dot:nth-child(8) { top: 80%; left: 90%; animation-delay: 3.5s; }
+.grid-dot:nth-child(9) { top: 45%; left: 15%; animation-delay: 0.3s; }
+.grid-dot:nth-child(10) { top: 40%; left: 85%; animation-delay: 1.8s; }
+.grid-dot:nth-child(11) { top: 88%; left: 25%; animation-delay: 2.2s; }
+.grid-dot:nth-child(12) { top: 5%; left: 70%; animation-delay: 0.8s; }
+
+@keyframes gridPulse {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(2.5); box-shadow: 0 0 8px rgba(6, 182, 212, 0.3); }
+}
+
+/* ================= SPLASH CONTAINER ================= */
+.splash-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.loaded .splash-container {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.splash-container.exit {
+    opacity: 0;
+    transform: scale(1.15);
+    filter: blur(10px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================= ANIMATED RINGS ================= */
+.ring-container {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.3s ease-out;
+    margin-top: -60px;
+}
+
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid;
+    animation: ringPulse ease-in-out infinite;
+}
+
+.ring-1 {
+    width: 200px;
+    height: 200px;
+    border-color: rgba(6, 182, 212, 0.12);
+    animation-duration: 4s;
+}
+
+.ring-2 {
+    width: 270px;
+    height: 270px;
+    border-color: rgba(59, 130, 246, 0.08);
+    animation-duration: 5s;
+    animation-delay: 1s;
+}
+
+.ring-3 {
+    width: 340px;
+    height: 340px;
+    border-color: rgba(139, 92, 246, 0.05);
+    animation-duration: 6s;
+    animation-delay: 2s;
+}
+
+@keyframes ringPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.08);
+        opacity: 0.5;
+    }
+}
+
+/* ================= LOGO BUTTON ================= */
+.logo-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-bottom: 40px;
+    z-index: 20;
+}
+
+.logo-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.15), transparent 70%);
+    animation: glowPulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+.logo-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.08));
+    border: 2px solid rgba(6, 182, 212, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow:
+        0 0 40px rgba(6, 182, 212, 0.1),
+        0 0 80px rgba(59, 130, 246, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.logo-circle i {
+    font-size: 2.8rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: heartBeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.3));
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+}
+
+.logo-button:hover .logo-circle {
+    transform: scale(1.1);
+    border-color: rgba(6, 182, 212, 0.4);
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.12));
+    box-shadow:
+        0 0 60px rgba(6, 182, 212, 0.2),
+        0 0 120px rgba(59, 130, 246, 0.1),
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.logo-button:hover .logo-glow {
+    animation: glowPulseHover 1.5s ease-in-out infinite;
+}
+
+@keyframes glowPulseHover {
+    0%, 100% { transform: scale(1.2); opacity: 0.8; }
+    50% { transform: scale(1.6); opacity: 1; }
+}
+
+/* Pulse ring around logo */
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(6, 182, 212, 0.3);
+    animation: pulseExpand 2.5s ease-out infinite;
+}
+
+@keyframes pulseExpand {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ================= BRAND TEXT ================= */
+.brand-text {
+    margin-bottom: 12px;
+}
+
+.brand-name {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+
+.brand-name .letter {
+    display: inline-block;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: letterReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(0.8s + var(--delay) * 0.08s);
+}
+
+@keyframes letterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 6px;
+    opacity: 0;
+    animation: subtitleReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 1.6s;
+}
+
+.sub-word {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.plus-sign {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes subtitleReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= TAGLINE ================= */
+.tagline {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: taglineReveal 0.8s ease forwards;
+    animation-delay: 2s;
+}
+
+@keyframes taglineReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= CTA HINT ================= */
+.cta-hint {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 32px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    backdrop-filter: blur(12px);
+    cursor: default;
+    opacity: 0;
+    animation: ctaReveal 0.8s ease forwards;
+    animation-delay: 2.4s;
+    margin-bottom: 32px;
+}
+
+.cta-hint span {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.cta-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    animation: arrowBounce 2s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+}
+
+@keyframes ctaReveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= FEATURES STRIP ================= */
+.features-strip {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: featuresReveal 0.8s ease forwards;
+    animation-delay: 2.8s;
+}
+
+@keyframes featuresReveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50px;
+    transition: all 0.35s;
+}
+
+.feature-chip:hover {
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(6, 182, 212, 0.15);
+    transform: translateY(-2px);
+}
+
+.feature-chip i {
+    color: var(--primary);
+    font-size: 0.78rem;
+}
+
+.feature-chip span {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ================= PAGE TRANSITION ================= */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transition-circle {
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.page-transition.active .transition-circle {
+    width: 300vmax;
+    height: 300vmax;
+    opacity: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .brand-name {
+        font-size: 2.6rem;
+    }
+
+    .sub-word {
+        font-size: 1rem;
+        letter-spacing: 3px;
+    }
+
+    .logo-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .logo-circle i {
+        font-size: 2.2rem;
+    }
+
+    .logo-button {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 32px;
+    }
+
+    .ring-1 { width: 160px; height: 160px; }
+    .ring-2 { width: 220px; height: 220px; }
+    .ring-3 { width: 280px; height: 280px; }
+
+    .ring-container {
+        width: 280px;
+        height: 280px;
+    }
+
+    .tagline {
+        font-size: 0.82rem;
+        letter-spacing: 1.5px;
+    }
+
+    .features-strip {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 20px;
+    }
+
+    .feature-chip {
+        padding: 8px 14px;
+    }
+
+    .feature-chip span {
+        font-size: 0.66rem;
+    }
+
+    .cta-hint {
+        padding: 12px 24px;
+    }
+
+    .cta-hint span {
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-name {
+        font-size: 2.2rem;
+    }
+
+    .sub-word {
+        font-size: 0.85rem;
+    }
+
+    .logo-circle {
+        width: 85px;
+        height: 85px;
+    }
+
+    .logo-circle i {
+        font-size: 1.9rem;
+    }
+
+    .features-strip {
+        flex-direction: column;
+        align-items: center;
+    }
+}
